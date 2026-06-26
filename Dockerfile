@@ -31,9 +31,46 @@ RUN pip install psycopg2-binary \
 
 WORKDIR /backend
 
+
+
+# Development
+
 COPY pyproject.toml poetry.lock ./
 
 RUN poetry lock
 RUN poetry install --no-root
 
-CMD ["bash", "-c", "python manage.py makemigrations && python manage.py migrate && python manage.py create_default_superuser && python manage.py create_default_staff && python manage.py runserver 0.0.0.0:8081"]
+CMD ["bash", "-c", "python manage.py makemigrations && python manage.py migrate && python manage.py create_default_superuser && python manage.py runserver 0.0.0.0:8082"]
+
+
+
+
+
+
+# Production
+
+
+# COPY . .
+
+
+# RUN chmod +x /backend/build.sh
+
+
+
+# CMD ["/bin/sh", "-c", "/backend/build.sh"]
+
+
+
+# To run and build Directly without using docker-compose 
+
+
+# To Build
+
+# docker build -t musica-backend-prod-image -f Dockerfile.production .
+
+# To Run
+# docker run -it --rm -e  -p 8082:8082  --name musica-backend-prod   musica-backend-prod-image
+
+
+# From env file
+# docker run -it --rm --env-file .env  -p 8082:8082  --name musica-backend-prod  musica-backend-prod-image
